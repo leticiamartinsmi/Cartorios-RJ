@@ -123,6 +123,62 @@ tbody td strong{color:#1A1A2E;font-weight:700}
 .pagination span{font-size:11px;color:var(--gray-muted)}
 
 .hidden{display:none}
+  /* TOOLTIP PERSONALIZADO DAS COLUNAS */
+th[data-tooltip] {
+  position: sticky; 
+}
+
+/* O texto do balãozinho */
+th[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1A1A2E; /* Cor escura do seu header */
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none; /* Tira o maiúsculo para facilitar a leitura */
+  letter-spacing: normal;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  white-space: normal;
+  width: max-content;
+  max-width: 220px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* Sombra suave */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  pointer-events: none; /* Para não atrapalhar o clique de ordenação */
+  z-index: 999;
+}
+
+/* A setinha do balãozinho */
+th[data-tooltip]::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-bottom-color: #1A1A2E; /* Mesma cor do balão */
+  margin-top: -12px; 
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Animação ao passar o mouse */
+th[data-tooltip]:hover::after,
+th[data-tooltip]:hover::before {
+  opacity: 1;
+  visibility: visible;
+  top: calc(100% + 10px); /* Faz o balão descer um pouquinho na animação */
+}
 </style>
 </head>
 <body>
@@ -254,8 +310,8 @@ function buildHead(cols,tbodyId,sortState,filterFn){
     const th=document.createElement('th');
     th.textContent=c.l;
     
-    // Adiciona o tooltip (balãozinho explicativo) se existir a descrição
-    if(c.desc) th.title = c.desc; 
+    // Agora usamos um atributo customizado em vez do 'title' padrão
+    if(c.desc) th.setAttribute('data-tooltip', c.desc); 
 
     if(c.r) th.className='right';
     const arrow=document.createElement('span');arrow.className='sort-arrow';arrow.textContent=' ↕';

@@ -206,41 +206,42 @@ function switchTab(t){
 }
 
 // === CARTÓRIOS TABLE ===
+// === CARTÓRIOS TABLE ===
 const CART_COLS = [
-  {k:'nome',l:'Nome Fantasia',w:'200px'},
-  {k:'tipo',l:'Tipo',tag:true},
-  {k:'mun',l:'Município'},
-  {k:'reg',l:'Região'},
-  {k:'perf',l:'Perfil',w:'180px'},
-  {k:'bairro',l:'Bairro'},
-  {k:'arrec_mun',l:'Arrec. Média Mun. (R$)',r:true,fmt:fmtR},
-  {k:'renda_r',l:'Renda Média Raio (R$)',r:true,fmt:fmtR},
-  {k:'pop_r',l:'Pop. Raio 3km',r:true,fmt:fmt},
-  {k:'dens_r',l:'Dens. Raio',r:true,fmt:fmt},
-  {k:'estab_r',l:'Estab. Raio',r:true,fmt:fmt},
-  {k:'nasc_r',l:'Nasc. Raio',r:true,fmt:fmt},
-  {k:'obit_r',l:'Óbitos Raio',r:true,fmt:fmt},
-  {k:'cas_r',l:'Casam. Raio',r:true,fmt:fmt},
-  {k:'mun_pop',l:'Pop. Municipal',r:true,fmt:fmt},
-  {k:'mun_renda',l:'Renda PC Mun. (R$)',r:true,fmt:fmtR},
-  {k:'mun_pib_pc',l:'PIB PC Mun. (R$)',r:true,fmt:fmtR},
+  {k:'nome', l:'Nome Fantasia', w:'200px', desc:'Nome oficial ou fantasia do cartório'},
+  {k:'tipo', l:'Tipo', tag:true, desc:'Atribuição principal do cartório'},
+  {k:'mun', l:'Município', desc:'Município de localização'},
+  {k:'reg', l:'Região', desc:'Região de Governo (CEPERJ)'},
+  {k:'perf', l:'Perfil', w:'180px', desc:'Classificação socioeconômica e porte'},
+  {k:'bairro', l:'Bairro', desc:'Bairro onde o cartório se localiza'},
+  {k:'arrec_mun', l:'Arrec. Média Mun. (R$)', r:true, fmt:fmtR, desc:'Arrecadação média semestral do município'},
+  {k:'renda_r', l:'Renda Média Raio (R$)', r:true, fmt:fmtR, desc:'Renda média da população num raio de 3km'},
+  {k:'pop_r', l:'Pop. Raio 3km', r:true, fmt:fmt, desc:'População estimada residente num raio de 3km'},
+  {k:'dens_r', l:'Dens. Raio', r:true, fmt:fmt, desc:'Densidade demográfica num raio de 3km'},
+  {k:'estab_r', l:'Estab. Raio', r:true, fmt:fmt, desc:'Número de estabelecimentos comerciais num raio de 3km'},
+  {k:'nasc_r', l:'Nasc. Raio', r:true, fmt:fmt, desc:'Número de nascimentos registrados num raio de 3km (média 2021-2025)'},
+  {k:'obit_r', l:'Óbitos Raio', r:true, fmt:fmt, desc:'Número de óbitos ocorridos num raio de 3km (média 2021-2025)'},
+  {k:'cas_r', l:'Casam. Raio', r:true, fmt:fmt, desc:'Número de casamentos realizados num raio de 3km (média 2021-2025)'},
+  {k:'mun_pop', l:'Pop. Municipal', r:true, fmt:fmt, desc:'População total do município'},
+  {k:'mun_renda', l:'Renda PC Mun. (R$)', r:true, fmt:fmtR, desc:'Renda per capita do município'},
+  {k:'mun_pib_pc', l:'PIB PC Mun. (R$)', r:true, fmt:fmtR, desc:'PIB per capita do município'},
 ];
 
 const MUN_COLS = [
-  {k:'mun',l:'Município'},
-  {k:'reg',l:'Região'},
-  {k:'perf',l:'Perfil',w:'190px'},
-  {k:'gc',l:'Grupo Concentração',tag:true},
-  {k:'n_cart',l:'Total Cartórios',r:true,fmt:fmt},
-  {k:'pop',l:'População',r:true,fmt:fmt},
-  {k:'c100k',l:'Cart/100k Hab',r:true,fmt:n=>fmt(n,2)},
-  {k:'arrec',l:'Arrec. Média Sem. (R$)',r:true,fmt:fmtR},
-  {k:'renda',l:'Renda PC (R$)',r:true,fmt:n=>fmt(n,2)},
-  {k:'pib_pc',l:'PIB PC (R$)',r:true,fmt:n=>fmt(n,2)},
-  {k:'n_alta',l:'Cart. Alta Rent.',r:true,fmt:fmt},
-  {k:'pct_alta',l:'% Alta Rent.',r:true,fmt:fmtPct},
+  {k:'mun', l:'Município', desc:'Nome do município'},
+  {k:'reg', l:'Região', desc:'Região de Governo (CEPERJ)'},
+  {k:'perf', l:'Perfil', w:'190px', desc:'Perfil socioeconômico geral do município'},
+  {k:'gc', l:'Grupo Concentração', tag:true, desc:'Nível de concentração de cartórios em relação à população'},
+  {k:'n_cart', l:'Total Cartórios', r:true, fmt:fmt, desc:'Quantidade total de cartórios ativos no município'},
+  {k:'pop', l:'População', r:true, fmt:fmt, desc:'População total do município'},
+  {k:'c100k', l:'Cart/100k Hab', r:true, fmt:n=>fmt(n,2), desc:'Taxa de cartórios para cada 100 mil habitantes'},
+  {k:'arrec', l:'Arrec. Média Sem. (R$)', r:true, fmt:fmtR, desc:'Arrecadação média semestral somada do município'},
+  {k:'renda', l:'Renda PC (R$)', r:true, fmt:n=>fmt(n,2), desc:'Renda per capita média no município'},
+  {k:'pib_pc', l:'PIB PC (R$)', r:true, fmt:n=>fmt(n,2), desc:'PIB per capita do município'},
+  {k:'n_alta', l:'Cart. Alta Rent.', r:true, fmt:fmt, desc:'Quantidade de cartórios de alta rentabilidade'},
+  {k:'pct_alta', l:'% Alta Rent.', r:true, fmt:fmtPct, desc:'Percentual de cartórios que possuem alta rentabilidade'},
 ];
-
+  
 let cartFiltered=CART.slice(), munFiltered=MUN.slice();
 let cartPage=0, munPage=0;
 let cartSort={k:null,asc:true}, munSort={k:null,asc:true};
@@ -252,6 +253,10 @@ function buildHead(cols,tbodyId,sortState,filterFn){
   cols.forEach(c=>{
     const th=document.createElement('th');
     th.textContent=c.l;
+    
+    // Adiciona o tooltip (balãozinho explicativo) se existir a descrição
+    if(c.desc) th.title = c.desc; 
+
     if(c.r) th.className='right';
     const arrow=document.createElement('span');arrow.className='sort-arrow';arrow.textContent=' ↕';
     th.appendChild(arrow);
